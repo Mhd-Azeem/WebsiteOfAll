@@ -173,7 +173,7 @@
   function appLink(app) { return '?app=' + encodeURIComponent(app.id); }
   function cardFor(app) {
     var files=downloadsFor(app);
-    return '<article class="store-card"><a class="store-card-link" href="'+appLink(app)+'"><span class="store-icon"><span>'+escapeHTML(app.symbol)+'</span><img class="poster-icon" loading="lazy" src="'+escapeHTML(app.icon)+'" alt=""></span><span class="store-card-copy"><strong>'+escapeHTML(app.name)+'</strong><small>'+escapeHTML(app.category)+'</small><small>'+ (files.length ? escapeHTML(files.map(function(d){return d.platform+' · '+sizeText(d.file.size);}).join(' / ')) : 'Coming soon')+'</small></span><span class="store-open">'+(files.length?'View':'Details')+'</span></a></article>';
+    return '<article class="store-card tone-'+escapeHTML(app.tone)+'"><a class="store-card-link" href="'+appLink(app)+'"><span class="store-icon"><span>'+escapeHTML(app.symbol)+'</span><img class="poster-icon" loading="lazy" src="'+escapeHTML(app.icon)+'" alt=""></span><span class="store-card-copy"><strong>'+escapeHTML(app.name)+'</strong><small>'+escapeHTML(app.category)+'</small><small>'+ (files.length ? escapeHTML(files.map(function(d){return d.platform+' · '+sizeText(d.file.size);}).join(' / ')) : 'Coming soon')+'</small></span><span class="store-open">'+(files.length?'View app':'Coming soon')+'</span></a></article>';
   }
   function render() {
     var list = apps.filter(function (app) {
