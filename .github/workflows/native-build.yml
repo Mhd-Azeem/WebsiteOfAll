@@ -47,17 +47,17 @@ jobs:
           path: native/windows/dist/AZ-Appverse-Setup.exe
 
   publish:
-    needs: [android, windows]
+    needs: [android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          merge-multiple: true
+          name: AZ-Appverse-Android
           path: release-files
       - name: Publish native preview
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag="appverse-v1.0.1-preview-${GITHUB_RUN_ID}"
-          gh release create "$tag" release-files/AZ-Appverse-debug.apk release-files/AZ-Appverse-Setup.exe --target "$GITHUB_SHA" --prerelease --title "AZ Appverse v1.0.1 Preview" --notes "Android debug-signed APK and unsigned Windows x64 installer. Preview builds; device testing pending."
+          tag="appverse-v1.0.2-preview-${GITHUB_RUN_ID}"
+          gh release create "$tag" release-files/AZ-Appverse-debug.apk --target "$GITHUB_SHA" --prerelease --title "AZ Appverse v1.0.2 Preview" --notes "Android debug-signed APK. Preview builds; device testing pending."
