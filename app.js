@@ -6,7 +6,7 @@
 
   const OWNER = 'Mhd-Azeem';
   const FIVE_MINUTES = 5 * 60 * 1000;
-  const CACHE_KEY = 'az-appverse-public-releases-v4';
+  const CACHE_KEY = 'az-appverse-public-releases-v5';
   const fallback = (repo, tag, date, isPreview, assetNames) => ({
     tag: tag,
     date: date,
@@ -115,7 +115,7 @@
   var search = '';
   var sort = 'featured';
   var lastFocus = null;
-  var sourceStatus = 'Verified GitHub releases';
+  var sourceStatus = 'Checking GitHub releases';
   var grid = document.getElementById('apps-grid');
   var modal = document.getElementById('app-modal');
   var modalContent = document.getElementById('modal-content');
@@ -169,38 +169,16 @@
     if (!app.release) return '<span class="release-label coming-soon">Coming soon</span>';
     return app.release.prerelease ? '<span class="release-label preview">Preview build</span>' : '<span class="release-label">Published</span>';
   }
-  function cardFor(app, index) {
-    var options = downloadsFor(app);
-    var pills = options.map(function (d) { return '<span class="platform-pill">' + escapeHTML(d.platform) + '</span>'; }).join('');
-    if (!pills) pills = '<span class="platform-pill unavailable">' + ((app.comingSoon || !app.release) ? 'Not yet available' : 'No verified download') + '</span>';
-    var actions = options.map(function (d, n) {
-      return '<a class="download-action' + (n > 0 ? ' is-secondary' : '') + '" href="' + escapeHTML(githubUrl(d.file.url)) +
-        '" aria-label="Download ' + escapeHTML(app.name + ' for ' + d.platform) + '">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>' + escapeHTML(d.platform) + '</a>';
-    }).join('');
-    if (app.portalUrl && /^https:\/\//.test(app.portalUrl)) actions += '<a class="download-action is-secondary" href="' + escapeHTML(app.portalUrl) + '" target="_blank" rel="noopener noreferrer">🌐 Website</a>';
-    if (!actions) {
-      if (app.comingSoon || !app.release) {
-        actions = '<button class="card-source-action coming-soon-action" type="button" data-details="' + escapeHTML(app.id) + '">Coming soon · View details ↗</button>';
-      } else if (app.sourceOnly) {
-        actions = '<a class="card-source-action" target="_blank" rel="noopener noreferrer" href="' + escapeHTML(githubUrl('https://github.com/' + OWNER + '/' + app.repo)) + '">View source repository ↗</a>';
-      } else {
-        actions = '<button class="card-source-action" type="button" data-details="' + escapeHTML(app.id) + '">View project details ↗</button>';
-      }
-    } else {
-      actions += '<button class="details-action" type="button" data-details="' + escapeHTML(app.id) + '" aria-label="Details for ' + escapeHTML(app.name) + '">Details ↗</button>';
-    }
-    return '<article class="app-card" aria-label="' + escapeHTML(app.name) + '">' +
-      '<div class="app-poster tone-' + escapeHTML(app.tone) + '"><span class="poster-topline">AZ / ' + String(index + 1).padStart(2, '0') + '</span>' +
-      '<span class="poster-icon-wrap" aria-hidden="true"><span class="poster-symbol-fallback">' + escapeHTML(app.symbol) + '</span><img class="poster-icon" alt="" loading="lazy" src="' + escapeHTML(app.icon) + '"></span><span class="poster-flare" aria-hidden="true"></span>' +
-      '<span class="poster-bottomline">' + escapeHTML(app.label) + ' ↗</span></div>' +
-      '<div class="card-body"><div class="card-overline"><span class="category-label">' + escapeHTML(app.category) + '</span>' + labelFor(app) + '</div>' +
-      '<h3 class="card-title">' + escapeHTML(app.name) + '</h3><p class="card-desc">' + escapeHTML(app.short) + '</p>' +
-      '<div class="platform-row">' + pills + '</div><div class="card-divider"></div><div class="card-actions">' + actions + '</div></div></article>';
+  function sizeText(n) { return Number.isFinite(n) ? (n / 1000000).toFixed(1) + ' MB' : 'Size unavailable'; }
+  function appLink(app) { return '?app=' + encodeURIComponent(app.id); }
+  function cardFor(app) {
+    var files=downloadsFor(app);
+    return '<article class="store-card"><a class="store-card-link" href="'+appLink(app)+'"><span class="store-icon"><span>'+escapeHTML(app.symbol)+'</span><img class="poster-icon" loading="lazy" src="'+escapeHTML(app.icon)+'" alt=""></span><span class="store-card-copy"><strong>'+escapeHTML(app.name)+'</strong><small>'+escapeHTML(app.category)+'</small><small>'+ (files.length ? escapeHTML(files.map(function(d){return d.platform+' · '+sizeText(d.file.size);}).join(' / ')) : 'Coming soon')+'</small></span><span class="store-open">'+(files.length?'View':'Details')+'</span></a></article>';
   }
   function render() {
     var list = apps.filter(function (app) {
-      if (filter !== 'all' && app.filters.indexOf(filter) < 0) {
+      if (filter === 'soon' && downloadsFor(app).length) return false;
+      if (filter !== 'all' && filter !== 'soon' && app.filters.indexOf(filter) < 0) {
         if (filter !== 'android' && filter !== 'windows') return false;
         if (!downloadsFor(app).some(function (d) { return d.platform.toLowerCase() === filter; })) return false;
       }
@@ -215,10 +193,25 @@
     document.getElementById('empty-state').hidden = list.length !== 0;
     document.getElementById('result-count').textContent = 'Showing ' + list.length + ' of ' + apps.length + ' projects';
     document.getElementById('sync-status').textContent = sourceStatus;
-    document.getElementById('stat-apps').textContent = apps.length;
-    document.getElementById('total-app-count').textContent = apps.length;
-    document.getElementById('panel-count').textContent = String(apps.length).padStart(3, '0');
-    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    if(document.getElementById('stat-apps')) document.getElementById('stat-apps').textContent = apps.length;
+    if(document.getElementById('total-app-count')) document.getElementById('total-app-count').textContent = apps.length;
+    if(document.getElementById('panel-count')) document.getElementById('panel-count').textContent = String(apps.length).padStart(3, '0');
+    if(document.getElementById('copyright-year')) document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    renderPage();
+  }
+  var detailPage=document.createElement('section');
+  detailPage.className='store-detail container'; detailPage.hidden=true;
+  var main=document.querySelector('main'); main.after(detailPage);
+  function renderPage(){
+    var app=apps.find(function(a){return a.id===new URLSearchParams(location.search).get('app');});
+    main.hidden=!!app; detailPage.hidden=!app;
+    if(!app)return;
+    document.title=app.name+' | AZ Appverse';
+    var files=downloadsFor(app);
+    var downloads=files.map(function(d){var f=d.file;return '<div class="store-download"><div><strong>'+escapeHTML(d.platform)+'</strong><p>'+escapeHTML(f.tag)+' · '+sizeText(f.size)+' · '+escapeHTML(dateText(f.date))+'</p><small>'+ (Number.isFinite(f.count)?f.count.toLocaleString()+' downloads of this file':'Download count unavailable')+'</small></div><a class="store-get" href="'+escapeHTML(githubUrl(f.url))+'">Download '+(d.platform==='Android'?'APK':'')+'</a></div>';}).join('');
+    var history=app.release&&app.release.history||[];
+    var screenshots=(app.screenshots||[]).filter(function(u){return /^\.\/screenshots\/[\w./-]+\.(png|jpg|webp)$/i.test(u);});
+    detailPage.innerHTML='<a class="store-back" href="./">← All applications</a><div class="store-detail-head"><span class="store-icon"><span>'+escapeHTML(app.symbol)+'</span><img src="'+escapeHTML(app.icon)+'" alt="" onerror="this.hidden=true"></span><div><h1>'+escapeHTML(app.name)+'</h1><p>AZ Appverse · '+escapeHTML(app.category)+'</p></div></div><div class="store-downloads">'+(downloads||'<p class="store-unavailable">Coming soon — no verified public download available.</p>')+'</div><h2>Screenshots</h2><div class="store-screens">'+(screenshots.map(function(u){return '<a href="'+escapeHTML(u)+'" target="_blank" rel="noopener"><img src="'+escapeHTML(u)+'" alt="Application screenshot"></a>';}).join('')||'<p>Screenshots have not been supplied yet.</p>')+'</div><h2>What’s new</h2>'+ (files.map(function(d){return '<h3>'+escapeHTML(d.platform+' · '+d.file.tag)+'</h3><p class="store-notes">'+escapeHTML(d.file.notes||'No release notes provided.')+'</p>';}).join('')||'<p>No published release notes yet.</p>')+'<h2>About this app</h2><p>'+escapeHTML(app.description)+'</p><ul>'+app.features.map(function(f){return '<li>'+escapeHTML(f)+'</li>';}).join('')+'</ul><h2>Installation</h2><p>Android: download the APK and open it, allowing installation from your browser if prompted. Windows: download the compatible installer or extract the ZIP. Only install software you trust.</p><h2>Previous versions</h2><div class="store-history">'+(history.filter(function(f){return !files.some(function(d){return d.file.url===f.url;});}).slice(0,30).map(function(f){return '<a href="'+escapeHTML(githubUrl(f.url))+'">'+escapeHTML(f.tag+' · '+f.name)+' · '+sizeText(f.size)+'</a>';}).join('')||'<p>No older eligible builds found.</p>')+'</div><h2>Related applications</h2><div class="apps-grid">'+apps.filter(function(a){return a.id!==app.id&&a.filters.some(function(f){return app.filters.includes(f);});}).slice(0,3).map(cardFor).join('')+'</div><p><a href="https://github.com/'+OWNER+'/'+app.repo+'/releases">View release source on GitHub</a></p>';
   }
   function modalHtml(app) {
     var downloads = downloadsFor(app);
@@ -279,7 +272,7 @@
     return release.assets.some(function (asset) { return platformOf({ name: asset.name }); });
   }
   function eligibleAsset(app, asset) {
-    if (!platformOf(asset) || !githubUrl(asset.browser_download_url)) return false;
+    if (!platformOf(asset) || !githubUrl(asset.browser_download_url) || asset.state !== 'uploaded' || !(asset.size > 0) || /(?:preview|debug|unsigned|unaligned)/i.test(asset.name)) return false;
     if (app.releaseFilter === 'akurana' || app.releaseFilter === 'colombo') return new RegExp(app.releaseFilter, 'i').test(asset.name) && !/webtoapp/i.test(asset.name);
     if (app.releaseFilter === 'phone-analyzer') return /phone[\\s._-]*analy[sz]er|az[\\s._-]*phone/i.test(asset.name);
     return true;
@@ -311,6 +304,7 @@
           name: a.name,
           url: a.browser_download_url,
           tag: item.release.tag_name,
+          size: a.size, count: a.download_count, date: item.release.published_at, notes: item.release.body || '',
           prerelease: !!item.release.prerelease
         });
       });
@@ -324,7 +318,8 @@
       date: lead.published_at,
       prerelease: selected.some(function (item) { return item.release.prerelease; }),
       releaseUrl: githubUrl(lead.html_url || ''),
-      assets: assets
+      assets: assets,
+      history: candidates.filter(function(r){return !r.prerelease;}).flatMap(function(r){return r.assets.filter(function(a){return eligibleAsset(app,a);}).map(function(a){return {name:a.name,url:a.browser_download_url,tag:r.tag_name,size:a.size,date:r.published_at};});})
     };
   }
   async function refreshReleases() {
@@ -354,10 +349,10 @@
       if (app.release) updated[app.id] = app.release;
     }));
     if (synced) {
-      sourceStatus = synced === publicApps.length ? 'Auto-updated from GitHub Releases' : 'GitHub releases · backup links available';
+      sourceStatus = synced === publicApps.length ? 'Auto-updated from GitHub Releases' : 'Some release checks unavailable';
       setCached(updated);
     } else {
-      sourceStatus = 'Verified release links · GitHub check unavailable';
+      sourceStatus = 'GitHub check unavailable · cached data only';
     }
     render();
   }
@@ -417,6 +412,7 @@
     if (e.shiftKey && document.activeElement === interactive[0]) { e.preventDefault(); interactive[interactive.length - 1].focus(); }
     if (!e.shiftKey && document.activeElement === interactive[interactive.length - 1]) { e.preventDefault(); interactive[0].focus(); }
   });
+  var soon=document.createElement('button'); soon.type='button'; soon.className='filter-chip'; soon.dataset.filter='soon'; soon.textContent='Coming soon'; soon.setAttribute('aria-pressed','false'); document.getElementById('filter-list').append(soon);
   render();
   refreshReleases();
   setInterval(refreshReleases, FIVE_MINUTES);
