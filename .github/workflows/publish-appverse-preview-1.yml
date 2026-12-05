@@ -1,0 +1,57 @@
+name: Publish AZ Appverse preview 1
+on:
+  push:
+    branches: ['release/appverse-v1.0.0-preview.1']
+    paths: ['.github/workflows/publish-appverse-preview-1.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: appverse-preview-1
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Mhd-Azeem/WebsiteOfAll
+      TAG: v1.0.0-preview.1
+      BUILD_COMMIT: 99a3277e3089e117c70000e98eed5218ca9165d5
+      BUILD_RUN: '47501847871'
+    steps:
+      - name: Download verified build outputs
+        run: |
+          set -euo pipefail
+          test "$(gh run view "$BUILD_RUN" --json headSha --jq .headSha)" = "$BUILD_COMMIT"
+          test "$(gh run view "$BUILD_RUN" --json conclusion --jq .conclusion)" = success
+          gh run download "$BUILD_RUN" --name AZ-Appverse-Android --name AZ-Appverse-Windows --dir release-assets
+          test -s release-assets/AZ-Appverse-Android/AZ-Appverse-debug.apk
+          test -s release-assets/AZ-Appverse-Windows/AZ-Appverse-Setup.exe
+      - name: Stage, verify and publish the pre-release
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "A release for this tag already exists. Refusing to change it." >&2
+            exit 1
+          fi
+          cat > release-notes.md <<'EOF'
+          First public test build of AZ Appverse for Android and Windows.
+
+          - Android: `AZ-Appverse-debug.apk` is a debug-signed test build.
+          - Windows: `AZ-Appverse-Setup.exe` is an unsigned x64 installer.
+          - The Android build and lint and the Windows packaging job passed. The in-app download-to-installer flow has not been verified on a physical Android device.
+
+          [Build and checks](https://github.com/Mhd-Azeem/WebsiteOfAll/actions/runs/47501847871)
+          EOF
+          gh release create "$TAG"             release-assets/AZ-Appverse-Android/AZ-Appverse-debug.apk             release-assets/AZ-Appverse-Windows/AZ-Appverse-Setup.exe             --target "$BUILD_COMMIT" --title "AZ Appverse 1.0.0 Preview 1"             --notes-file release-notes.md --draft --prerelease --latest=false
+          # Drafts are not returned by the release-by-tag API.
+          gh api repos/Mhd-Azeem/WebsiteOfAll/releases --paginate | jq -s -e             --arg tag "$TAG" 'add | any(.[]; .tag_name == $tag and .draft and .prerelease and ([.assets[] | select(.state == "uploaded" and .size > 0) | .name] | sort) == ["AZ-Appverse-Setup.exe","AZ-Appverse-debug.apk"])'
+          release_id="$(gh api repos/Mhd-Azeem/WebsiteOfAll/releases --paginate | jq -s -er --arg tag "$TAG" 'add | map(select(.tag_name == $tag and .draft)) | if length == 1 then .[0].id else error("draft is not unique") end')"
+          gh api --method PATCH "repos/Mhd-Azeem/WebsiteOfAll/releases/$release_id" -F draft=false -F prerelease=true -f make_latest=false             --jq '{url:.html_url,draft,prerelease,assets:[.assets[].name]}'
+      - name: Verify published download links
+        run: |
+          set -euo pipefail
+          gh api "repos/Mhd-Azeem/WebsiteOfAll/releases/tags/$TAG" | jq -e '
+            (.draft == false) and (.prerelease == true) and
+            ([.assets[] | select(.state == "uploaded" and .size > 0) | .name] | sort) == ["AZ-Appverse-Setup.exe","AZ-Appverse-debug.apk"]'
