@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "id": "remote",
+      "name": "AZ Remote Connect",
+      "repo": "AZ-RemoteConnect",
+      "tone": "blue",
+      "symbol": "RC",
+      "icon": "./icons/az-remote-connect.jpg",
+      "label": "CONNECTIVITY",
+      "category": "Remote access",
+      "filters": [
+        "android",
+        "windows",
+        "tools"
+      ],
+      "short": "Remote access that makes your devices feel closer, wherever you are.",
+      "description": "An evolving remote connectivity app for viewing and controlling a Windows computer from an Android phone, with multi-platform builds.",
+      "features": [
+        "Remote screen viewing",
+        "Android controller",
+        "Windows host",
+        "Touchpad control"
+      ],
+      "comingSoon": true
+    },
+    {
+      "id": "music",
+      "name": "AzMusic",
+      "repo": "music-app-azeem",
+      "tone": "purple",
+      "symbol": "♫",
+      "icon": "./icons/azmusic.svg",
+      "label": "AUDIO",
+      "category": "Music player",
+      "filters": [
+        "android",
+        "tools"
+      ],
+      "short": "A personal music world, designed around the songs you love.",
+      "description": "A music listening experience focused on discovery, artists, playlists and an expressive player interface.",
+      "features": [
+        "Music discovery",
+        "Artists and playlists",
+        "Personal listening",
+        "Android player"
+      ]
+    },
+    {
+      "id": "attendance",
+      "name": "ZCM School Attendance",
+      "repo": "School-Attendance",
+      "tone": "cyan",
+      "symbol": "SA",
+      "icon": "./icons/school-attendance.svg",
+      "label": "EDUCATION",
+      "category": "School management",
+      "filters": [
+        "android",
+        "education",
+        "tools"
+      ],
+      "short": "Make school attendance faster, clearer, and easier to manage.",
+      "description": "A digital attendance system with an Android app, reporting workflows and school administration features.",
+      "features": [
+        "Attendance tracking",
+        "Reporting",
+        "School workflow",
+        "Signed Android build"
+      ]
+    },
+    {
+      "id": "universal-attendance",
+      "name": "Universal School Attendance",
+      "repo": "iOS-team-maestro",
+      "tone": "cyan",
+      "symbol": "UA",
+      "icon": "./icons/universal-attendance.svg",
+      "label": "EDUCATION",
+      "category": "Multi-school management",
+      "filters": [
+        "android",
+        "education",
+        "tools"
+      ],
+      "short": "Attendance management designed for multiple schools in one platform.",
+      "description": "An evolving universal school attendance platform with multi-school support, reports, offline workflows and role-based administration.",
+      "features": [
+        "Multi-school support",
+        "Attendance reports",
+        "Offline workflows",
+        "Role-based management"
+      ],
+      "comingSoon": true
+    },
+    {
+      "id": "car-akurana",
+      "name": "AZ Car 3D Akurana",
+      "repo": "WebToApp",
+      "tone": "orange",
+      "symbol": "3D",
+      "icon": "./icons/az-car-3d.svg",
+      "label": "GAMING",
+      "category": "Driving game",
+      "filters": [
+        "android",
+        "windows",
+        "games"
+      ],
+      "releaseFilter": "akurana",
+      "short": "Take the wheel in a driving world inspired by Sri Lankan roads.",
+      "description": "An experimental open-world driving game project featuring Akurana and both Android and Windows builds.",
+      "features": [
+        "3D driving",
+        "Akurana setting",
+        "Android build",
+        "Windows build"
+      ]
+    },
+    {
+      "id": "car-colombo",
+      "name": "AZ Car 3D Colombo",
+      "repo": "WebToApp",
+      "tone": "orange",
+      "symbol": "3D",
+      "icon": "./icons/az-car-3d.svg",
+      "label": "GAMING",
+      "category": "Driving game",
+      "filters": [
+        "android",
+        "windows",
+        "games"
+      ],
+      "releaseFilter": "colombo",
+      "short": "Explore a Colombo-inspired driving world.",
+      "description": "The Colombo edition of AZ Car 3D, listed separately from the Akurana edition.",
+      "features": [
+        "Colombo setting",
+        "3D driving",
+        "Android release tracking",
+        "Windows release tracking"
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "AZ Motion",
+      "repo": "games",
+      "tone": "purple",
+      "symbol": "AM",
+      "icon": "./icons/az-motion.svg",
+      "label": "CREATIVE",
+      "category": "Motion wallpaper",
+      "filters": [
+        "android",
+        "tools"
+      ],
+      "comingSoon": true,
+      "short": "Bring your wallpaper to life with motion and depth.",
+      "description": "AZ Motion is an experimental Android wallpaper application. Public downloads are coming soon.",
+      "features": [
+        "Motion wallpaper",
+        "Depth effects",
+        "Android development",
+        "Coming soon"
+      ]
+    },
+    {
+      "id": "photo-editor",
+      "name": "AZ Photo Editor",
+      "repo": "Photoeditor",
+      "tone": "cyan",
+      "symbol": "PE",
+      "icon": "./icons/az-photo-editor.svg",
+      "label": "CREATIVE",
+      "category": "Photo editing",
+      "filters": [
+        "android",
+        "tools"
+      ],
+      "short": "Edit, refine and enhance your photos on Android.",
+      "description": "AZ Photo Editor provides Android photo editing tools. The download follows the latest available published APK release.",
+      "features": [
+        "Photo adjustments",
+        "Image editing",
+        "Gallery export",
+        "Latest APK release"
+      ]
+    },
+    {
+      "id": "az-utility",
+      "name": "AZ Utility",
+      "repo": "AzUtility",
+      "tone": "blue",
+      "symbol": "AU",
+      "icon": "./icons/az-utility.svg",
+      "label": "UTILITY",
+      "category": "Device toolkit",
+      "filters": [
+        "android",
+        "windows",
+        "tools"
+      ],
+      "short": "Three essential utilities in one powerful app.",
+      "description": "Offline-first toolkit combining AZ Network Analyzer, AZ Smart File Manager and AZ Device Doctor for Android and Windows.",
+      "features": [
+        "Network diagnostics",
+        "Smart file management",
+        "Device health insights",
+        "Android and Windows builds"
+      ]
+    },
+    {
+      "id": "phone-analyzer",
+      "name": "AZ Phone Analyzer",
+      "repo": "WebsiteOfAll",
+      "tone": "cyan",
+      "symbol": "PA",
+      "icon": "./icons/az-phone-analyzer.svg",
+      "label": "UTILITY",
+      "category": "Storage analysis",
+      "filters": [
+        "android",
+        "tools"
+      ],
+      "releaseFilter": "phone-analyzer",
+      "short": "Explore your phone storage, media and duplicate files.",
+      "description": "Android phone storage analysis with photo and video organization, duplicate detection and privacy-conscious local scanning.",
+      "features": [
+        "Storage overview",
+        "Photo and video analysis",
+        "Duplicate detection",
+        "Offline-first scanning"
+      ]
+    },
+    {
+      "id": "cloak",
+      "name": "AZ Cloak",
+      "repo": "AzCloak",
+      "tone": "teal",
+      "symbol": "AC",
+      "icon": "./icons/az-cloak.svg",
+      "label": "PRIVACY",
+      "category": "Image protection",
+      "filters": [
+        "android",
+        "windows",
+        "tools"
+      ],
+      "short": "Offline image protection and consent tools.",
+      "description": "Image protection tools for Android and Windows.",
+      "features": [
+        "Offline processing",
+        "Image protection",
+        "Consent tools"
+      ]
+    },
+    {
+      "id": "jarvis",
+      "name": "Jarvis",
+      "repo": "Jarvis",
+      "tone": "teal",
+      "symbol": "J",
+      "icon": "./icons/jarvis.svg",
+      "label": "UTILITY",
+      "category": "Productivity tool",
+      "filters": [
+        "android",
+        "windows",
+        "tools"
+      ],
+      "short": "A cross-device software experiment for smarter everyday workflows.",
+      "description": "A personal cross-device productivity assistant currently being prepared for public launch.",
+      "features": [
+        "Android app",
+        "Windows app",
+        "Release updates",
+        "Cross-platform project"
+      ],
+      "comingSoon": true
+    }
+  ]
+}
