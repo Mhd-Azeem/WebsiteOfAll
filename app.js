@@ -421,3 +421,19 @@
   if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
   setInterval(refreshReleases, FIVE_MINUTES);
 }());
+(function(){
+let previous="";
+window.renderNativeDownload=function(){
+const state=window.appverseDownloadState||{status:"idle"};let panel=document.getElementById("native-download-panel");
+if(state.status==="idle"){if(panel)panel.remove();document.querySelectorAll(".native-ring").forEach(n=>n.classList.remove("native-ring"));return;}
+const percent=state.total>0?Math.min(100,Math.floor(state.bytes*100/state.total)):0;
+const mb=n=>(n/1000000).toFixed(2);
+const name=decodeURIComponent(state.url.split("/").pop()||"Application");
+if(!panel){panel=document.createElement("aside");panel.id="native-download-panel";panel.innerHTML='<div class="native-download-ring"><span></span></div><div class="native-download-copy"><strong></strong><small></small></div><button type="button" aria-label="Cancel download">×</button>';panel.querySelector("button").onclick=()=>window.AppverseDownloads.cancel();document.body.append(panel);}
+panel.querySelector("strong").textContent=name;
+panel.querySelector("small").textContent=(state.status==="waiting"?"Waiting · ":state.status==="ready"?"Ready · ":"")+ (state.total>0?percent+"% · "+mb(state.bytes)+" of "+mb(state.total)+" MB":mb(state.bytes)+" MB");
+panel.querySelector(".native-download-ring").style.setProperty("--progress",percent+"%");
+document.querySelectorAll(".native-ring").forEach(n=>n.classList.remove("native-ring"));
+const links=Array.from(document.querySelectorAll("a[href]"));const link=links.find(a=>a.href===state.url);if(link){const icon=document.querySelector(".store-detail-head .store-icon");if(icon){icon.classList.add("native-ring");icon.style.setProperty("--progress",percent+"%");const img=icon.querySelector("img");const ring=panel.querySelector(".native-download-ring span");if(img)ring.style.backgroundImage="url("+JSON.stringify(img.src)+")";}}
+};
+})();
