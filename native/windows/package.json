@@ -1,0 +1,20 @@
+{
+  "name": "az-appverse",
+  "version": "1.0.0",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.az.appverse",
+    "productName": "AZ Appverse",
+    "win": {
+      "target": "nsis",
+      "artifactName": "AZ-Appverse-Setup.exe"
+    }
+  }
+}
