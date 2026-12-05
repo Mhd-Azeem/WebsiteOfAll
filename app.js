@@ -202,6 +202,7 @@
   var detailPage=document.createElement('section');
   detailPage.className='store-detail container'; detailPage.hidden=true;
   var main=document.querySelector('main'); main.after(detailPage);
+  detailPage.addEventListener('click',function(e){var a=e.target.closest('.store-screens a');if(!a)return;e.preventDefault();var d=document.createElement('dialog');var img=document.createElement('img');img.src=a.href;img.alt='Application screenshot';img.style.cssText='max-width:85vw;max-height:80vh;object-fit:contain';var b=document.createElement('button');b.textContent='Close';b.onclick=function(){d.close();};d.append(img,b);document.body.append(d);d.addEventListener('close',function(){d.remove();});d.showModal();});
   function renderPage(){
     var app=apps.find(function(a){return a.id===new URLSearchParams(location.search).get('app');});
     main.hidden=!!app; detailPage.hidden=!app;
@@ -413,7 +414,10 @@
     if (!e.shiftKey && document.activeElement === interactive[interactive.length - 1]) { e.preventDefault(); interactive[0].focus(); }
   });
   var soon=document.createElement('button'); soon.type='button'; soon.className='filter-chip'; soon.dataset.filter='soon'; soon.textContent='Coming soon'; soon.setAttribute('aria-pressed','false'); document.getElementById('filter-list').append(soon);
+  var category=new URLSearchParams(location.search).get('category');
+  if(category){var chip=Array.from(document.querySelectorAll('[data-filter]')).find(function(b){return b.dataset.filter===category;});if(chip)chip.click();}
   render();
   refreshReleases();
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
   setInterval(refreshReleases, FIVE_MINUTES);
 }());
