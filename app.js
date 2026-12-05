@@ -6,7 +6,7 @@
 
   const OWNER = 'Mhd-Azeem';
   const FIVE_MINUTES = 5 * 60 * 1000;
-  const CACHE_KEY = 'az-appverse-public-releases-v3';
+  const CACHE_KEY = 'az-appverse-public-releases-v4';
   const fallback = (repo, tag, date, isPreview, assetNames) => ({
     tag: tag,
     date: date,
@@ -32,7 +32,6 @@
       short: 'A personal music world, designed around the songs you love.',
       description: 'A music listening experience focused on discovery, artists, playlists and an expressive player interface.',
       features: ['Music discovery', 'Artists and playlists', 'Personal listening', 'Android player'],
-      release: fallback('music-app-azeem', 'latest', '2026-07-05T19:53:17Z', false, ['AzMusic.apk'])
     },
     {
       id: 'attendance', name: 'ZCM School Attendance', repo: 'School-Attendance', tone: 'cyan',
@@ -40,15 +39,6 @@
       short: 'Make school attendance faster, clearer, and easier to manage.',
       description: 'A digital attendance system with an Android app, reporting workflows and school administration features.',
       features: ['Attendance tracking', 'Reporting', 'School workflow', 'Signed Android build'],
-      release: fallback('School-Attendance', 'apk-v0.2.279-build-279', '2026-10-07T06:34:31Z', false, ['School-Attendance-INSTALL.apk'])
-    },
-    {
-      id: 'maestro', name: 'Team Maestro', repo: 'team-maestro', tone: 'blue',
-      symbol: 'TM', icon: './icons/team-maestro.svg', label: 'EDUCATION', category: 'Exam preparation', filters: ['android', 'education', 'tools'],
-      short: 'A focused companion for learning and exam preparation.',
-      description: 'Team Maestro Exam is an Android app for a streamlined student exam and study experience.',
-      features: ['Exam preparation', 'Student-focused tools', 'Android app', 'Release updates'],
-      release: fallback('team-maestro', 'v1.1.0', '2026-07-10T07:18:25Z', false, ['TeamMaestroExam-v1.1.0.apk'])
     },
     {
       id: 'universal-attendance', name: 'Universal School Attendance', repo: 'iOS-team-maestro', tone: 'cyan',
@@ -65,12 +55,11 @@
       short: 'Take the wheel in a driving world inspired by Sri Lankan roads.',
       description: 'An experimental open-world driving game project featuring Akurana and both Android and Windows builds.',
       features: ['3D driving', 'Akurana setting', 'Android build', 'Windows build'],
-      release: fallback('WebToApp', 'car3d-akurana', '2026-10-13T04:28:54Z', false, ['AZ-Car-3D-Akurana.apk', 'AZCar3D-Akurana-Windows-x64.zip'])
     },
     {
       id: 'car-colombo', name: 'AZ Car 3D Colombo', repo: 'WebToApp', tone: 'orange',
       symbol: '3D', icon: './icons/az-car-3d.svg', label: 'GAMING', category: 'Driving game', filters: ['android', 'windows', 'games'],
-      releaseFilter: 'colombo', comingSoon: true,
+      releaseFilter: 'colombo',
       short: 'Explore a Colombo-inspired driving world.',
       description: 'The Colombo edition of AZ Car 3D, listed separately from the Akurana edition.',
       features: ['Colombo setting', '3D driving', 'Android release tracking', 'Windows release tracking']
@@ -78,10 +67,10 @@
     {
       id: 'motion', name: 'AZ Motion', repo: 'games', tone: 'purple',
       symbol: 'AM', icon: './icons/az-motion.svg', label: 'CREATIVE', category: 'Motion wallpaper', filters: ['android', 'tools'],
-      releaseFilter: 'motion-v062',
+      comingSoon: true,
       short: 'Bring your wallpaper to life with motion and depth.',
-      description: 'AZ Motion is an experimental Android wallpaper application. This listing is pinned to the v0.6.2 test build rather than newer versions.',
-      features: ['Motion wallpaper', 'Depth effects', 'Android test build', 'Pinned v0.6.2 release']
+      description: 'AZ Motion is an experimental Android wallpaper application. Public downloads are coming soon.',
+      features: ['Motion wallpaper', 'Depth effects', 'Android development', 'Coming soon']
     },
     {
       id: 'photo-editor', name: 'AZ Photo Editor', repo: 'Photoeditor', tone: 'cyan',
@@ -104,6 +93,13 @@
       short: 'Explore your phone storage, media and duplicate files.',
       description: 'Android phone storage analysis with photo and video organization, duplicate detection and privacy-conscious local scanning.',
       features: ['Storage overview', 'Photo and video analysis', 'Duplicate detection', 'Offline-first scanning']
+    },
+    {
+      id: 'cloak', name: 'AZ Cloak', repo: 'AzCloak', tone: 'teal',
+      symbol: 'AC', icon: './icons/az-cloak.svg', label: 'PRIVACY', category: 'Image protection', filters: ['android', 'windows', 'tools'],
+      short: 'Offline image protection and consent tools.',
+      description: 'Image protection tools for Android and Windows.',
+      features: ['Offline processing', 'Image protection', 'Consent tools']
     },
     {
       id: 'jarvis', name: 'Jarvis', repo: 'Jarvis', tone: 'teal',
@@ -138,7 +134,7 @@
   }
   function platformOf(file) {
     var n = (file.name || '').toLowerCase();
-    if (n.endsWith('.apk')) return 'Android';
+    if (n.endsWith('.apk') && !/(?:debug|unsigned|unaligned)/i.test(n)) return 'Android';
     if (n.endsWith('.exe') || n.endsWith('.msi') || n.endsWith('.msix')) return 'Windows';
     if (n.endsWith('.zip') && /windows|win64|win32|x64|x86|desktop/.test(n)) return 'Windows';
     return '';
@@ -170,13 +166,13 @@
     if (app.comingSoon) return '<span class="release-label coming-soon">Coming soon</span>';
     if (app.private) return '<span class="release-label locked">Private</span>';
     if (app.sourceOnly) return '<span class="release-label locked">Source only</span>';
-    if (!app.release) return '<span class="release-label locked">No release</span>';
+    if (!app.release) return '<span class="release-label coming-soon">Coming soon</span>';
     return app.release.prerelease ? '<span class="release-label preview">Preview build</span>' : '<span class="release-label">Published</span>';
   }
   function cardFor(app, index) {
     var options = downloadsFor(app);
     var pills = options.map(function (d) { return '<span class="platform-pill">' + escapeHTML(d.platform) + '</span>'; }).join('');
-    if (!pills) pills = '<span class="platform-pill unavailable">' + (app.comingSoon ? 'Not yet available' : 'No verified download') + '</span>';
+    if (!pills) pills = '<span class="platform-pill unavailable">' + ((app.comingSoon || !app.release) ? 'Not yet available' : 'No verified download') + '</span>';
     var actions = options.map(function (d, n) {
       return '<a class="download-action' + (n > 0 ? ' is-secondary' : '') + '" href="' + escapeHTML(githubUrl(d.file.url)) +
         '" aria-label="Download ' + escapeHTML(app.name + ' for ' + d.platform) + '">' +
@@ -184,7 +180,7 @@
     }).join('');
     if (app.portalUrl && /^https:\/\//.test(app.portalUrl)) actions += '<a class="download-action is-secondary" href="' + escapeHTML(app.portalUrl) + '" target="_blank" rel="noopener noreferrer">🌐 Website</a>';
     if (!actions) {
-      if (app.comingSoon) {
+      if (app.comingSoon || !app.release) {
         actions = '<button class="card-source-action coming-soon-action" type="button" data-details="' + escapeHTML(app.id) + '">Coming soon · View details ↗</button>';
       } else if (app.sourceOnly) {
         actions = '<a class="card-source-action" target="_blank" rel="noopener noreferrer" href="' + escapeHTML(githubUrl('https://github.com/' + OWNER + '/' + app.repo)) + '">View source repository ↗</a>';
@@ -276,10 +272,17 @@
     if (!release || release.draft || !release.assets || !release.assets.length) return false;
     if (app.releaseFilter === 'phone-analyzer' && !/phone[\\s._-]*analy[sz]er|az[\\s._-]*phone/i.test(release.tag_name + ' ' + release.name + ' ' + release.assets.map(function(a){return a.name;}).join(' '))) return false;
     if (app.releaseFilter === 'motion-v062' && !(/(?:^|[^0-9])0\\.6\\.2(?:[^0-9]|$)/i.test(release.tag_name + ' ' + release.name) && /motion/i.test(release.tag_name + ' ' + release.name + ' ' + release.assets.map(function(a){return a.name;}).join(' ')))) return false;
-    if (app.releaseFilter === 'akurana' && !(/akurana/i.test(release.tag_name + ' ' + release.name + ' ' + release.assets.map(function(a){return a.name;}).join(' ')) || (/car3d|az.car|azcar/i.test(release.tag_name + ' ' + release.name) && !/colombo/i.test(release.tag_name + ' ' + release.name + ' ' + release.assets.map(function(a){return a.name;}).join(' '))))) return false;
-    if (app.releaseFilter === 'colombo' && !/colombo/i.test(release.tag_name + ' ' + release.name + ' ' + release.assets.map(function(a){return a.name;}).join(' '))) return false;
+    if (app.releaseFilter === 'akurana' || app.releaseFilter === 'colombo') {
+      if (!new RegExp(app.releaseFilter, 'i').test(release.tag_name + ' ' + release.name + ' ' + release.assets.map(function(a){return a.name;}).join(' '))) return false;
+    }
     if (app.releaseFilter === 'coast' && !/coast/i.test(release.tag_name + ' ' + release.name)) return false;
     return release.assets.some(function (asset) { return platformOf({ name: asset.name }); });
+  }
+  function eligibleAsset(app, asset) {
+    if (!platformOf(asset) || !githubUrl(asset.browser_download_url)) return false;
+    if (app.releaseFilter === 'akurana' || app.releaseFilter === 'colombo') return new RegExp(app.releaseFilter, 'i').test(asset.name) && !/webtoapp/i.test(asset.name);
+    if (app.releaseFilter === 'phone-analyzer') return /phone[\\s._-]*analy[sz]er|az[\\s._-]*phone/i.test(asset.name);
+    return true;
   }
   function extractRelease(app, data) {
     if (!Array.isArray(data)) return null;
@@ -289,11 +292,11 @@
     var selected = ['Android', 'Windows'].map(function (platform) {
       var matching = candidates.filter(function (release) {
         return release.assets.some(function (asset) {
-          return platformOf(asset) === platform && githubUrl(asset.browser_download_url);
+          return platformOf(asset) === platform && eligibleAsset(app, asset);
         });
       });
       var stable = matching.filter(function (r) { return !r.prerelease; });
-      var pool = stable.length ? stable : matching;
+      var pool = stable;
       pool.sort(function (a, b) {
         return new Date(b.published_at || 0).getTime() - new Date(a.published_at || 0).getTime();
       });
@@ -303,7 +306,7 @@
     var assets = [];
     selected.forEach(function (item) {
       item.release.assets.forEach(function (a) {
-        if (platformOf(a) !== item.platform || !githubUrl(a.browser_download_url)) return;
+        if (platformOf(a) !== item.platform || !eligibleAsset(app, a)) return;
         assets.push({
           name: a.name,
           url: a.browser_download_url,
@@ -346,7 +349,7 @@
         });
         if (!response.ok) throw new Error('GitHub API response ' + response.status);
         var live = extractRelease(app, await response.json());
-        if (live) { app.release = live; synced++; }
+        app.release = live; synced++;
       } catch (_) { /* verified published fallback links remain visible */ }
       if (app.release) updated[app.id] = app.release;
     }));
@@ -416,4 +419,5 @@
   });
   render();
   refreshReleases();
+  setInterval(refreshReleases, FIVE_MINUTES);
 }());
