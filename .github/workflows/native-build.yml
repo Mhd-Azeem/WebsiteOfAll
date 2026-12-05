@@ -47,17 +47,29 @@ jobs:
           path: native/windows/dist/AZ-Appverse-Setup.exe
 
   publish:
-    needs: [android]
+    if: github.ref == 'refs/heads/main'
+    needs: [android, windows]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: AZ-Appverse-Android
           path: release-files
-      - name: Publish native preview
+      - uses: actions/download-artifact@v4
+        with:
+          name: AZ-Appverse-Windows
+          path: release-files
+      - name: Package PWA
+        run: |
+          zip -r release-files/AZ-Appverse-PWA.zip index.html app.js catalog.json styles.css sw.js manifest.webmanifest favicon.svg og-cover.svg icons
+          test -s release-files/AZ-Appverse-debug.apk
+          test -s release-files/AZ-Appverse-Setup.exe
+          test -s release-files/AZ-Appverse-PWA.zip
+      - name: Publish latest release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag="appverse-v1.0.4-preview-${GITHUB_RUN_ID}"
-          gh release create "$tag" release-files/AZ-Appverse-debug.apk --target "$GITHUB_SHA" --prerelease --title "AZ Appverse v1.0.4 Preview" --notes "Android debug-signed APK. Preview builds; device testing pending."
+          tag="appverse-v1.0.4-${GITHUB_RUN_ID}"
+          gh release create "$tag" release-files/AZ-Appverse-debug.apk release-files/AZ-Appverse-Setup.exe release-files/AZ-Appverse-PWA.zip --target "$GITHUB_SHA" --latest --title "AZ Appverse v1.0.4" --notes "Android debug-signed APK; Windows installer unsigned. Device testing pending. PWA: https://mhd-azeem.github.io/WebsiteOfAll/ . PWA ZIP contains web source for HTTPS hosting."
