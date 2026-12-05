@@ -6,31 +6,22 @@ Responsive, dark-blue app showcase for software made by Azeem.
 
 ## Published catalog
 
-The live catalog is defined in `app.js` and currently includes eight app cards:
+Automatic stable releases: AzMusic, ZCM School Attendance, AZ Car 3D Akurana, AZ Car 3D Colombo, AZ Photo Editor, AZ Utility, AZ Phone Analyzer, AZ Cloak.
 
-1. AZ Remote Connect — Coming Soon.
-2. AzMusic — Android APK; Windows EXE/MSI/MSIX/ZIP when a verified release exists.
-3. ZCM School Attendance — Android APK; web portal link once a public URL is verified.
-4. Team Maestro — Android APK.
-5. Universal School Attendance — Coming Soon; web/PWA source exists, public portal URL not yet verified.
-6. AZ Car 3D Akurana — Android APK and Windows bundle, tracked independently.
-7. AZ Car 3D Colombo — tracked independently; download shown only when a matching public release exists.
-8. Jarvis — Coming Soon.
+Coming soon: AZ Remote Connect, Universal School Attendance, AZ Motion, Jarvis.
 
-Web portal buttons require an explicitly verified HTTPS `portalUrl` in the corresponding app entry. Never guess portal URLs. Windows setup files (.exe, .msi, .msix) and Windows ZIP bundles are recognized from published GitHub Releases.
-
-The website intentionally excludes WebToApp Builder, AZ Launcher, Azeem's Editor, and Neon Coast. Do not re-add these without approval.
+Team Maestro, WebToApp Builder and other unapproved repositories are excluded. AZ-portfolio is not modified.
 
 ## How automatic release updates work
 
 - The public website calls the GitHub Releases API for each downloadable project's source repository.
-- It independently selects the **newest stable Android APK** and the **newest stable Windows EXE/ZIP**, including when those files belong to different releases. If no stable build exists for a platform, the latest prerelease for that platform is used. A prerelease won't silently supersede an existing stable download.
+- It independently selects the **newest stable Android APK** and the **newest stable Windows EXE/ZIP**, including when those files belong to different releases. Prereleases and debug or unsigned APKs are excluded.
 - For AZ Car 3D, only releases matching the relevant city (Akurana or Colombo) are considered from the shared WebToApp repository. This prevents WebToApp release assets from appearing as AZ Car downloads.
 - The app-card download buttons, detail modal, visible release tag, and published date update automatically on the page after the GitHub API call succeeds.
-- Successful metadata is cached in each visitor's browser for at most **five minutes**. Refresh the page after that interval to fetch new releases. It is not a background push notification.
-- If GitHub's public API is unavailable or rate-limited, the last cached result or verified fallback links remain visible. That may delay a newly released build for affected visitors until their next successful refresh.
+- Successful metadata is cached in each visitor's browser for at most **five minutes**. The open page refreshes release metadata every five minutes.
+- If GitHub's public API is unavailable or rate-limited, the last cached result may remain visible. That may delay a newly released build for affected visitors until their next successful refresh.
 - A release must be **public and have the correct downloadable asset** (e.g. APK, Windows EXE, or Windows ZIP) to appear. A GitHub Actions build artifact without a release is not sufficient.
-- No redeployment or manual website code edit is normally needed to show a new published release. The original versioned fallback links can be updated occasionally for offline reliability.
+- No redeployment or manual website code edit is normally needed to show a new published release. Unverified fallback links are not used.
 
 **Important:** These checks update the **website's displayed download links**, not the installed Android or Windows apps. Apps need their own update-checking logic to install future builds.
 
