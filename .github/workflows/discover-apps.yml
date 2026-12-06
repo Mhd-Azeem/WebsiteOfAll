@@ -1,0 +1,31 @@
+name: Discover Appverse applications
+on:
+  push:
+    paths:
+      - '.github/workflows/discover-apps.yml'
+      - 'scripts/discover_apps.py'
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: appverse-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y aapt
+      - run: python3 scripts/discover_apps.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovered.json icons/
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh application catalog"
+            git push
+          fi
