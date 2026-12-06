@@ -159,11 +159,34 @@
       if(data.schema!==1||!Array.isArray(data.apps))throw new Error('Invalid snapshot');
       discoveredApps=data.apps.filter(a=>a&&/^auto-[a-z0-9-]+$/.test(a.id)&&/^[\w.-]+$/.test(a.repo)&&!excludedRepos.has(a.repo.toLowerCase())&&a.release&&Array.isArray(a.release.assets)&&a.release.assets.every(f=>githubUrl(f.url)&&platformOf(f)));
     }catch(_){}
+    const aliases={
+      'auto-ios-team-maestro-com-azeem-maestroattendance':'universal-attendance',
+      'auto-jarvis-com-azeem-jarvis':'jarvis','auto-jarvis-jarvis':'jarvis',
+      'auto-music-app-azeem-com-wavelength-music':'music',
+      'auto-photoeditor-com-photoeditor':'photo-editor',
+      'auto-school-attendance-com-azeem-schoolattendance':'attendance',
+      'auto-websiteofall-com-az-appverse':'appverse','auto-websiteofall-az-appverse':'appverse',
+      'auto-webtoapp-car-akurana':'car-akurana','auto-webtoapp-car-colombo':'car-colombo'
+    };
+    const merged=new Map();
     for(const a of discoveredApps){
       if(a.icon&&!/^\.\/icons\/real-[a-f0-9]+\.(png|jpg|webp)$/i.test(a.icon))a.icon='';
-      const existing=apps.find(x=>x.repo.toLowerCase()===a.repo.toLowerCase()&&x.releaseFilter&&a.id.endsWith(x.releaseFilter));
-      if(existing){existing.release=a.release;existing.comingSoon=false;existing.icon=a.icon;existing.symbol='';existing.snapshot=true;}
-      else {a.snapshot=true;apps.push(a);}
+      const id=aliases[a.id]||a.id;
+      let target=merged.get(id);
+      if(!target){
+        target=apps.find(x=>x.id===id);
+        if(!target){target={...a,id,name:id==='appverse'?'AZ Appverse':a.name};apps.push(target);}
+        target.release={...a.release,assets:[],history:[]};
+        target.comingSoon=false;target.snapshot=true;merged.set(id,target);
+      }
+      if(a.icon){target.icon=a.icon;target.symbol='';}
+      for(const f of a.release.assets){
+        const p=platformOf(f);const old=target.release.assets.find(x=>platformOf(x)===p);
+        if(!old||new Date(f.date)>new Date(old.date)){if(old)target.release.assets.splice(target.release.assets.indexOf(old),1);target.release.assets.push(f);}
+      }
+      target.release.history.push(...(a.release.history||[]));
+      target.filters=Array.from(new Set([...target.filters,...a.filters]));
+      if(new Date(a.release.date)>new Date(target.release.date))target.release.date=a.release.date;
     }
   }
   let syncing=false;
