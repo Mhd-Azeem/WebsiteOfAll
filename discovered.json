@@ -6337,6 +6337,18 @@
     {
       "repo": "WebsiteOfAll",
       "name": "github-pages",
+      "run": 47636386286,
+      "created": "2026-12-06T10:03:56Z"
+    },
+    {
+      "repo": "WebsiteOfAll",
+      "name": "github-pages",
+      "run": 47635893163,
+      "created": "2026-12-06T09:58:29Z"
+    },
+    {
+      "repo": "WebsiteOfAll",
+      "name": "github-pages",
       "run": 47635737835,
       "created": "2026-12-06T09:56:34Z"
     },
@@ -6372,12 +6384,6 @@
     },
     {
       "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 47536232899,
-      "created": "2026-12-05T15:27:00Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
       "name": "AZ-Appverse-Android",
       "run": 47536229514,
       "created": "2026-12-05T15:27:27Z"
@@ -6390,21 +6396,9 @@
     },
     {
       "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 47536316325,
-      "created": "2026-12-05T15:27:56Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
       "name": "AZ-Appverse-Windows",
       "run": 47536220139,
       "created": "2026-12-05T15:27:55Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 47534136065,
-      "created": "2026-12-05T15:05:37Z"
     },
     {
       "repo": "WebsiteOfAll",
@@ -6429,12 +6423,6 @@
       "name": "AZ-Appverse-Android",
       "run": 47525110712,
       "created": "2026-12-05T13:28:21Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 47525114298,
-      "created": "2026-12-05T13:27:55Z"
     },
     {
       "repo": "WebsiteOfAll",
@@ -6498,12 +6486,6 @@
     },
     {
       "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 47513812440,
-      "created": "2026-12-05T11:19:09Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
       "name": "AZ-Appverse-Android",
       "run": 47514333304,
       "created": "2026-12-05T11:25:42Z"
@@ -6546,12 +6528,6 @@
     },
     {
       "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 47513761657,
-      "created": "2026-12-05T11:18:34Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
       "name": "AZ-Appverse-Android",
       "run": 47513751091,
       "created": "2026-12-05T11:18:46Z"
@@ -6570,21 +6546,9 @@
     },
     {
       "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 47514014669,
-      "created": "2026-12-05T11:21:24Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
       "name": "AZ-Appverse-Windows",
       "run": 47514340351,
       "created": "2026-12-05T11:26:27Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 47514339877,
-      "created": "2026-12-05T11:25:10Z"
     },
     {
       "repo": "WebsiteOfAll",
