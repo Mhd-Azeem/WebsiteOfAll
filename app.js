@@ -152,29 +152,25 @@
     const all=[];for(let page=1;page<=20;page++){const res=await fetch(url+(url.includes('?')?'&':'?')+'per_page=100&page='+page,{headers:{Accept:'application/vnd.github+json'}});if(!res.ok)throw new Error('GitHub '+res.status);const rows=await res.json();if(!Array.isArray(rows))throw new Error('Invalid response');all.push(...rows);if(rows.length<100)return all;}return all;
   }
   async function discoverApps(){
-    if(Date.now()-discoveryTime<FIVE_MINUTES){for(const a of discoveredApps){if(!apps.some(x=>x.id===a.id))apps.push(a);}for(const a of apps){if(a.comingSoon&&releaseData.has(a.repo)&&extractRelease(a,releaseData.get(a.repo)))a.comingSoon=false;}return;}
     try{
-      const repos=await githubPages('https://api.github.com/users/'+OWNER+'/repos?type=owner');
-      for(const repo of repos){
-        if(repo.private||repo.archived||repo.fork||excludedRepos.has(repo.name.toLowerCase()))continue;
-        try{
-          const releases=await githubPages('https://api.github.com/repos/'+OWNER+'/'+encodeURIComponent(repo.name)+'/releases');
-          releaseData.set(repo.name,releases);
-          const known=apps.filter(a=>a.repo.toLowerCase()===repo.name.toLowerCase());
-          for(const a of known){if(a.comingSoon&&extractRelease(a,releases))a.comingSoon=false;}
-          if(known.length)continue;
-          const a={id:'auto-'+repo.name.toLowerCase().replace(/[^a-z0-9-]/g,'-'),repo:repo.name,name:repo.name,symbol:repo.name.slice(0,2).toUpperCase(),tone:'teal',icon:'./icons/auto-app.svg',label:'APPLICATION',category:'Application',filters:['tools'],short:repo.description||'Published application',description:repo.description||'Application published on GitHub.',features:[]};
-          a.release=extractRelease(a,releases);if(a.release){a.filters.push(...downloadsFor(a).map(d=>d.platform.toLowerCase()));apps.push(a);}
-        }catch(_){}
-      }
-      discoveredApps=apps.filter(a=>a.id.startsWith('auto-'));discoveryTime=Date.now();render();
+      const response=await fetch('./discovered.json',{cache:'no-store'});
+      if(!response.ok)throw new Error('Snapshot unavailable');
+      const data=await response.json();
+      if(data.schema!==1||!Array.isArray(data.apps))throw new Error('Invalid snapshot');
+      discoveredApps=data.apps.filter(a=>a&&/^auto-[a-z0-9-]+$/.test(a.id)&&/^[\w.-]+$/.test(a.repo)&&!excludedRepos.has(a.repo.toLowerCase())&&a.release&&Array.isArray(a.release.assets)&&a.release.assets.every(f=>githubUrl(f.url)&&platformOf(f)));
     }catch(_){}
+    for(const a of discoveredApps){
+      if(a.icon&&!/^\.\/icons\/real-[a-f0-9]+\.(png|jpg|webp)$/i.test(a.icon))a.icon='';
+      const existing=apps.find(x=>x.repo.toLowerCase()===a.repo.toLowerCase()&&x.releaseFilter&&a.id.endsWith(x.releaseFilter));
+      if(existing){existing.release=a.release;existing.comingSoon=false;existing.icon=a.icon;existing.symbol='';existing.snapshot=true;}
+      else {a.snapshot=true;apps.push(a);}
+    }
   }
   let syncing=false;
   async function syncAll(){
     if(syncing)return;
     syncing=true;
-    try{await syncCatalog();await discoverApps();await refreshReleases();}finally{syncing=false;}
+    try{await syncCatalog();await refreshReleases();await discoverApps();render();}finally{syncing=false;}
   }
 
   var filter = 'all';
@@ -200,7 +196,7 @@
   }
   function platformOf(file) {
     var n = (file.name || '').toLowerCase();
-    if (n.endsWith('.apk') && !/(?:debug|unsigned|unaligned)/i.test(n)) return 'Android';
+    if (n.endsWith('.apk') && !/(?:unsigned|unaligned)/i.test(n)) return 'Android';
     if (n.endsWith('.exe') || n.endsWith('.msi') || n.endsWith('.msix')) return 'Windows';
     if (n.endsWith('.zip') && /windows|win64|win32|x64|x86|desktop/.test(n)) return 'Windows';
     return '';
@@ -239,7 +235,7 @@
   function appLink(app) { return '?app=' + encodeURIComponent(app.id); }
   function cardFor(app) {
     var files=downloadsFor(app);
-    return '<article class="store-card tone-'+escapeHTML(app.tone)+'"><a class="store-card-link" href="'+appLink(app)+'"><span class="store-icon"><span>'+escapeHTML(app.symbol)+'</span><img class="poster-icon" loading="lazy" src="'+escapeHTML(app.icon)+'" alt=""></span><span class="store-card-copy"><strong>'+escapeHTML(app.name)+'</strong><small>'+escapeHTML(app.category)+'</small><small>'+ (files.length ? escapeHTML(files.map(function(d){return d.platform+' · '+sizeText(d.file.size);}).join(' / ')) : 'Coming soon')+'</small></span><span class="store-open">'+(files.length?'View app':'Coming soon')+'</span></a></article>';
+    return '<article class="store-card tone-'+escapeHTML(app.tone)+'"><a class="store-card-link" href="'+appLink(app)+'"><span class="store-icon"><span>'+escapeHTML(app.symbol)+'</span><img class="poster-icon" loading="lazy" src="'+escapeHTML(app.icon||'data:,')+'" alt=""></span><span class="store-card-copy"><strong>'+escapeHTML(app.name)+'</strong><small>'+escapeHTML(app.category)+'</small><small>'+ (files.length ? escapeHTML(files.map(function(d){return d.platform+' · '+sizeText(d.file.size);}).join(' / ')) : 'Coming soon')+'</small></span><span class="store-open">'+(files.length?'View app':'Coming soon')+'</span></a></article>';
   }
   function render() {
     var list = apps.filter(function (app) {
@@ -278,7 +274,7 @@
     var downloads=files.map(function(d){var f=d.file;return '<div class="store-download"><div><strong>'+escapeHTML(d.platform)+'</strong><p>'+escapeHTML(f.tag)+' · '+sizeText(f.size)+' · '+escapeHTML(dateText(f.date))+'</p><small>'+ (Number.isFinite(f.count)?f.count.toLocaleString()+' downloads of this file':'Download count unavailable')+'</small></div><a class="store-get" href="'+escapeHTML(githubUrl(f.url))+'">Download '+(d.platform==='Android'?'APK':'')+'</a></div>';}).join('');
     var history=app.release&&app.release.history||[];
     var screenshots=(app.screenshots||[]).filter(function(u){return /^\.\/screenshots\/[\w./-]+\.(png|jpg|webp)$/i.test(u);});
-    detailPage.innerHTML='<a class="store-back" href="./">← All applications</a><div class="store-detail-head"><span class="store-icon"><span>'+escapeHTML(app.symbol)+'</span><img src="'+escapeHTML(app.icon)+'" alt="" onerror="this.hidden=true"></span><div><h1>'+escapeHTML(app.name)+'</h1><p>AZ Appverse · '+escapeHTML(app.category)+'</p></div></div><div class="store-downloads">'+(downloads||'<p class="store-unavailable">Coming soon</p>')+'</div><h2>Screenshots</h2><div class="store-screens">'+(screenshots.map(function(u){return '<a href="'+escapeHTML(u)+'" target="_blank" rel="noopener"><img src="'+escapeHTML(u)+'" alt="Application screenshot"></a>';}).join('')||'<p>Screenshots have not been supplied yet.</p>')+'</div><h2>What’s new</h2>'+ (files.map(function(d){return '<h3>'+escapeHTML(d.platform+' · '+d.file.tag)+'</h3><p class="store-notes">'+escapeHTML(d.file.notes||'No release notes provided.')+'</p>';}).join('')||'<p>No published release notes yet.</p>')+'<h2>About this app</h2><p>'+escapeHTML(app.description)+'</p><ul>'+app.features.map(function(f){return '<li>'+escapeHTML(f)+'</li>';}).join('')+'</ul><h2>Installation</h2><p>Android: download the APK and open it, allowing installation from your browser if prompted. Windows: download the compatible installer or extract the ZIP. Only install software you trust.</p><h2>Previous versions</h2><div class="store-history">'+(history.filter(function(f){return !files.some(function(d){return d.file.url===f.url;});}).slice(0,30).map(function(f){return '<a href="'+escapeHTML(githubUrl(f.url))+'">'+escapeHTML(f.tag+' · '+f.name)+' · '+sizeText(f.size)+'</a>';}).join('')||'<p>No older eligible builds found.</p>')+'</div><h2>Related applications</h2><div class="apps-grid">'+apps.filter(function(a){return a.id!==app.id&&a.filters.some(function(f){return app.filters.includes(f);});}).slice(0,3).map(cardFor).join('')+'</div><p><a href="https://github.com/'+OWNER+'/'+app.repo+'/releases">View release source on GitHub</a></p>';
+    detailPage.innerHTML='<a class="store-back" href="./">← All applications</a><div class="store-detail-head"><span class="store-icon"><span>'+escapeHTML(app.symbol)+'</span><img src="'+escapeHTML(app.icon||'data:,')+'" alt="" onerror="this.hidden=true"></span><div><h1>'+escapeHTML(app.name)+'</h1><p>AZ Appverse · '+escapeHTML(app.category)+'</p></div></div><div class="store-downloads">'+(downloads||'<p class="store-unavailable">Coming soon</p>')+'</div><h2>Screenshots</h2><div class="store-screens">'+(screenshots.map(function(u){return '<a href="'+escapeHTML(u)+'" target="_blank" rel="noopener"><img src="'+escapeHTML(u)+'" alt="Application screenshot"></a>';}).join('')||'<p>Screenshots have not been supplied yet.</p>')+'</div><h2>What’s new</h2>'+ (files.map(function(d){return '<h3>'+escapeHTML(d.platform+' · '+d.file.tag)+'</h3><p class="store-notes">'+escapeHTML(d.file.notes||'No release notes provided.')+'</p>';}).join('')||'<p>No published release notes yet.</p>')+'<h2>About this app</h2><p>'+escapeHTML(app.description)+'</p><ul>'+app.features.map(function(f){return '<li>'+escapeHTML(f)+'</li>';}).join('')+'</ul><h2>Installation</h2><p>Android: download the APK and open it, allowing installation from your browser if prompted. Windows: download the compatible installer or extract the ZIP. Only install software you trust.</p><h2>Previous versions</h2><div class="store-history">'+(history.filter(function(f){return !files.some(function(d){return d.file.url===f.url;});}).slice(0,30).map(function(f){return '<a href="'+escapeHTML(githubUrl(f.url))+'">'+escapeHTML(f.tag+' · '+f.name)+' · '+sizeText(f.size)+'</a>';}).join('')||'<p>No older eligible builds found.</p>')+'</div><h2>Related applications</h2><div class="apps-grid">'+apps.filter(function(a){return a.id!==app.id&&a.filters.some(function(f){return app.filters.includes(f);});}).slice(0,3).map(cardFor).join('')+'</div><p><a href="https://github.com/'+OWNER+'/'+app.repo+'/releases">View release source on GitHub</a></p>';
   }
   function modalHtml(app) {
     var downloads = downloadsFor(app);
@@ -292,7 +288,7 @@
     if (app.portalUrl && /^https:\/\//.test(app.portalUrl)) btns += '<a target="_blank" rel="noopener noreferrer" href="' + escapeHTML(app.portalUrl) + '"><span>🌐 Website</span><span>↗</span></a>';
     var status = app.comingSoon ? '' : app.private ? '<p class="modal-locked">This GitHub repository is private. Visitors need a public release download before this app can be installed from the website.</p>' :
       app.sourceOnly ? '<p class="modal-locked">This project has public source code, but no verified standalone WebToApp download yet.</p>' : '';
-    return '<div class="modal-icon"><span>' + escapeHTML(app.symbol) + '</span><img class="modal-icon-img" src="' + escapeHTML(app.icon) + '" alt=""></div>' +
+    return '<div class="modal-icon"><span>' + escapeHTML(app.symbol) + '</span><img class="modal-icon-img" src="' + escapeHTML(app.icon||'data:,') + '" alt=""></div>' +
       '<span class="modal-eyebrow">' + escapeHTML(app.label) + ' / AZ APPVERSE</span>' +
       '<h2 id="modal-title">' + escapeHTML(app.name) + '</h2>' +
       '<p class="modal-summary">' + escapeHTML(app.description) + '</p>' +
