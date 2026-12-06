@@ -6,7 +6,7 @@
 
   const OWNER = 'Mhd-Azeem';
   const FIVE_MINUTES = 5 * 60 * 1000;
-  const CACHE_KEY = 'az-appverse-public-releases-v5';
+  const CACHE_KEY = 'az-appverse-public-releases-v6';
   const fallback = (repo, tag, date, isPreview, assetNames) => ({
     tag: tag,
     date: date,
@@ -144,11 +144,36 @@
       render();
     } catch(_) { /* Keep last validated catalogue or bundled fallback. */ }
   }
+  const excludedRepos=new Set(['team-maestro','az-launcher','azfb','azeem-mhd','exam-portal','az-portfolio','aztechnova','customerfb','jiosaavn-api']);
+  let discoveryTime=0;
+  const releaseData=new Map();
+  async function githubPages(url){
+    const all=[];for(let page=1;page<=20;page++){const res=await fetch(url+(url.includes('?')?'&':'?')+'per_page=100&page='+page,{headers:{Accept:'application/vnd.github+json'}});if(!res.ok)throw new Error('GitHub '+res.status);const rows=await res.json();if(!Array.isArray(rows))throw new Error('Invalid response');all.push(...rows);if(rows.length<100)return all;}return all;
+  }
+  async function discoverApps(){
+    if(Date.now()-discoveryTime<FIVE_MINUTES)return;
+    try{
+      const repos=await githubPages('https://api.github.com/users/'+OWNER+'/repos?type=owner');
+      for(const repo of repos){
+        if(repo.private||repo.archived||repo.fork||excludedRepos.has(repo.name.toLowerCase()))continue;
+        try{
+          const releases=await githubPages('https://api.github.com/repos/'+OWNER+'/'+encodeURIComponent(repo.name)+'/releases');
+          releaseData.set(repo.name,releases);
+          const known=apps.filter(a=>a.repo.toLowerCase()===repo.name.toLowerCase());
+          for(const a of known){if(a.comingSoon&&extractRelease(a,releases))a.comingSoon=false;}
+          if(known.length)continue;
+          const a={id:'auto-'+repo.name.toLowerCase().replace(/[^a-z0-9-]/g,'-'),repo:repo.name,name:repo.name,symbol:repo.name.slice(0,2).toUpperCase(),tone:'teal',icon:'./icons/auto-app.svg',label:'APPLICATION',category:'Application',filters:['tools'],short:repo.description||'Published application',description:repo.description||'Application published on GitHub.',features:[]};
+          a.release=extractRelease(a,releases);if(a.release){a.filters.push(...downloadsFor(a).map(d=>d.platform.toLowerCase()));apps.push(a);}
+        }catch(_){}
+      }
+      discoveryTime=Date.now();render();
+    }catch(_){}
+  }
   let syncing=false;
   async function syncAll(){
     if(syncing)return;
     syncing=true;
-    try{await syncCatalog();await refreshReleases();}finally{syncing=false;}
+    try{await syncCatalog();await discoverApps();await refreshReleases();}finally{syncing=false;}
   }
 
   var filter = 'all';
@@ -312,9 +337,9 @@
     if (app.releaseFilter === 'coast' && !/coast/i.test(release.tag_name + ' ' + release.name)) return false;
     return release.assets.some(function (asset) { return platformOf({ name: asset.name }); });
   }
-  function eligibleAsset(app, asset) {
+  function eligibleAsset(app, asset, release) {
     if (!platformOf(asset) || !githubUrl(asset.browser_download_url) || asset.state !== 'uploaded' || !(asset.size > 0) || /(?:preview|debug|unsigned|unaligned)/i.test(asset.name)) return false;
-    if (app.releaseFilter === 'akurana' || app.releaseFilter === 'colombo') return new RegExp(app.releaseFilter, 'i').test(asset.name) && !/webtoapp/i.test(asset.name);
+    if (app.releaseFilter === 'akurana' || app.releaseFilter === 'colombo') return !/webtoapp/i.test(asset.name) && (new RegExp(app.releaseFilter,'i').test(asset.name) || (!/akurana|colombo/i.test(asset.name) && release && new RegExp(app.releaseFilter,'i').test(release.tag_name+' '+release.name) && !new RegExp(app.releaseFilter==='akurana'?'colombo':'akurana','i').test(release.tag_name+' '+release.name)));
     if (app.releaseFilter === 'phone-analyzer') return /phone[\\s._-]*analy[sz]er|az[\\s._-]*phone/i.test(asset.name);
     return true;
   }
@@ -326,13 +351,13 @@
     var selected = ['Android', 'Windows'].map(function (platform) {
       var matching = candidates.filter(function (release) {
         return release.assets.some(function (asset) {
-          return platformOf(asset) === platform && eligibleAsset(app, asset);
+          return platformOf(asset) === platform && eligibleAsset(app, asset, release);
         });
       });
       var stable = matching.filter(function (r) { return !r.prerelease; });
       var pool = stable;
       pool.sort(function (a, b) {
-        return new Date(b.published_at || 0).getTime() - new Date(a.published_at || 0).getTime();
+        return new Date(b.published_at || b.created_at || 0).getTime() - new Date(a.published_at || a.created_at || 0).getTime();
       });
       return pool[0] ? { platform: platform, release: pool[0] } : null;
     }).filter(Boolean);
@@ -340,7 +365,7 @@
     var assets = [];
     selected.forEach(function (item) {
       item.release.assets.forEach(function (a) {
-        if (platformOf(a) !== item.platform || !eligibleAsset(app, a)) return;
+        if (platformOf(a) !== item.platform || !eligibleAsset(app, a, item.release)) return;
         assets.push({
           name: a.name,
           url: a.browser_download_url,
@@ -360,14 +385,14 @@
       prerelease: selected.some(function (item) { return item.release.prerelease; }),
       releaseUrl: githubUrl(lead.html_url || ''),
       assets: assets,
-      history: candidates.filter(function(r){return !r.prerelease;}).flatMap(function(r){return r.assets.filter(function(a){return eligibleAsset(app,a);}).map(function(a){return {name:a.name,url:a.browser_download_url,tag:r.tag_name,size:a.size,date:r.published_at};});})
+      history: candidates.filter(function(r){return !r.prerelease;}).flatMap(function(r){return r.assets.filter(function(a){return eligibleAsset(app,a,r);}).map(function(a){return {name:a.name,url:a.browser_download_url,tag:r.tag_name,size:a.size,date:r.published_at};});})
     };
   }
   async function refreshReleases() {
     var cached = getCached();
     if (cached && cached.values && cached.time) {
-      apps.forEach(function (a) { if (!a.comingSoon && cached.values[a.id]) a.release = cached.values[a.id]; });
-      if (Date.now() - cached.time < FIVE_MINUTES) {
+      apps.forEach(function (a) { if (!a.comingSoon && !releaseData.has(a.repo) && cached.values[a.id]) a.release = cached.values[a.id]; });
+      if (!releaseData.size && Date.now() - cached.time < FIVE_MINUTES) {
         sourceStatus = 'Auto-updated · checks every 5 minutes';
         render();
         return;
@@ -379,12 +404,12 @@
     var synced = 0;
     await Promise.all(publicApps.map(async function (app) {
       try {
-        var response = await fetch('https://api.github.com/repos/' + OWNER + '/' + app.repo + '/releases?per_page=100', {
+        var response = releaseData.has(app.repo) ? null : await fetch('https://api.github.com/repos/' + OWNER + '/' + app.repo + '/releases?per_page=100', {
           headers: { Accept: 'application/vnd.github+json' },
           signal: AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined
         });
-        if (!response.ok) throw new Error('GitHub API response ' + response.status);
-        var live = extractRelease(app, await response.json());
+        if (response && !response.ok) throw new Error('GitHub API response ' + response.status);
+        var live = extractRelease(app, response ? await response.json() : releaseData.get(app.repo));
         app.release = live; synced++;
       } catch (_) { /* verified published fallback links remain visible */ }
       if (app.release) updated[app.id] = app.release;
