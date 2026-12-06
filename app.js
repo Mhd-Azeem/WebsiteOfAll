@@ -147,11 +147,12 @@
   const excludedRepos=new Set(['team-maestro','az-launcher','azfb','azeem-mhd','exam-portal','az-portfolio','aztechnova','customerfb','jiosaavn-api']);
   let discoveryTime=0;
   const releaseData=new Map();
+  let discoveredApps=[];
   async function githubPages(url){
     const all=[];for(let page=1;page<=20;page++){const res=await fetch(url+(url.includes('?')?'&':'?')+'per_page=100&page='+page,{headers:{Accept:'application/vnd.github+json'}});if(!res.ok)throw new Error('GitHub '+res.status);const rows=await res.json();if(!Array.isArray(rows))throw new Error('Invalid response');all.push(...rows);if(rows.length<100)return all;}return all;
   }
   async function discoverApps(){
-    if(Date.now()-discoveryTime<FIVE_MINUTES)return;
+    if(Date.now()-discoveryTime<FIVE_MINUTES){for(const a of discoveredApps){if(!apps.some(x=>x.id===a.id))apps.push(a);}for(const a of apps){if(a.comingSoon&&releaseData.has(a.repo)&&extractRelease(a,releaseData.get(a.repo)))a.comingSoon=false;}return;}
     try{
       const repos=await githubPages('https://api.github.com/users/'+OWNER+'/repos?type=owner');
       for(const repo of repos){
@@ -166,7 +167,7 @@
           a.release=extractRelease(a,releases);if(a.release){a.filters.push(...downloadsFor(a).map(d=>d.platform.toLowerCase()));apps.push(a);}
         }catch(_){}
       }
-      discoveryTime=Date.now();render();
+      discoveredApps=apps.filter(a=>a.id.startsWith('auto-'));discoveryTime=Date.now();render();
     }catch(_){}
   }
   let syncing=false;
