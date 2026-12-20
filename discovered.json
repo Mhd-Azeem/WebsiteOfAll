@@ -564,13 +564,20 @@
         "assets": [
           {
             "name": "School-Attendance-INSTALL.apk",
-            "url": "https://github.com/Mhd-Azeem/School-Attendance/releases/download/apk-v0.2.300-build-300/School-Attendance-INSTALL.apk",
-            "size": 626306,
-            "date": "2026-11-01T07:59:05Z",
-            "tag": "apk-v0.2.300-build-300"
+            "url": "https://github.com/Mhd-Azeem/School-Attendance/releases/download/apk-v0.2.301-build-301/School-Attendance-INSTALL.apk",
+            "size": 628678,
+            "date": "2026-12-20T05:04:08Z",
+            "tag": "apk-v0.2.301-build-301"
           }
         ],
         "history": [
+          {
+            "name": "School-Attendance-INSTALL.apk",
+            "url": "https://github.com/Mhd-Azeem/School-Attendance/releases/download/apk-v0.2.301-build-301/School-Attendance-INSTALL.apk",
+            "size": 628678,
+            "date": "2026-12-20T05:04:08Z",
+            "tag": "apk-v0.2.301-build-301"
+          },
           {
             "name": "School-Attendance-INSTALL.apk",
             "url": "https://github.com/Mhd-Azeem/School-Attendance/releases/download/apk-v0.2.300-build-300/School-Attendance-INSTALL.apk",
@@ -831,8 +838,8 @@
             "tag": "apk-v0.2.249-build-249"
           }
         ],
-        "date": "2026-11-01T07:59:05Z",
-        "tag": "apk-v0.2.300-build-300",
+        "date": "2026-12-20T05:04:08Z",
+        "tag": "apk-v0.2.301-build-301",
         "prerelease": false
       }
     },
@@ -4633,6 +4640,54 @@
     {
       "repo": "School-Attendance",
       "name": "school-attendance-pwa",
+      "run": 50583728225,
+      "created": "2026-12-20T05:01:53Z"
+    },
+    {
+      "repo": "School-Attendance",
+      "name": "github-pages",
+      "run": 50583728196,
+      "created": "2026-12-20T05:02:22Z"
+    },
+    {
+      "repo": "School-Attendance",
+      "name": "school-attendance-pwa",
+      "run": 50580956039,
+      "created": "2026-12-20T04:29:25Z"
+    },
+    {
+      "repo": "School-Attendance",
+      "name": "school-attendance-pwa",
+      "run": 50580191416,
+      "created": "2026-12-20T04:20:29Z"
+    },
+    {
+      "repo": "School-Attendance",
+      "name": "school-attendance-pwa",
+      "run": 50580187564,
+      "created": "2026-12-20T04:20:31Z"
+    },
+    {
+      "repo": "School-Attendance",
+      "name": "school-attendance-pwa",
+      "run": 50580805471,
+      "created": "2026-12-20T04:27:34Z"
+    },
+    {
+      "repo": "School-Attendance",
+      "name": "school-attendance-pwa",
+      "run": 50580400111,
+      "created": "2026-12-20T04:22:57Z"
+    },
+    {
+      "repo": "School-Attendance",
+      "name": "school-attendance-pwa",
+      "run": 50580405802,
+      "created": "2026-12-20T04:22:50Z"
+    },
+    {
+      "repo": "School-Attendance",
+      "name": "school-attendance-pwa",
       "run": 41286810582,
       "created": "2026-11-01T07:57:37Z"
     },
@@ -6379,6 +6434,12 @@
     {
       "repo": "WebsiteOfAll",
       "name": "github-pages",
+      "run": 50562153994,
+      "created": "2026-12-20T00:57:44Z"
+    },
+    {
+      "repo": "WebsiteOfAll",
+      "name": "github-pages",
       "run": 50545732581,
       "created": "2026-12-19T22:07:10Z"
     },
@@ -6399,12 +6460,6 @@
       "name": "github-pages",
       "run": 50462062266,
       "created": "2026-12-19T07:52:47Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 50429586314,
-      "created": "2026-12-19T02:07:49Z"
     },
     {
       "repo": "WebsiteOfAll",
