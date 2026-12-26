@@ -4333,12 +4333,6 @@
     },
     {
       "repo": "music-app-azeem",
-      "name": "azmusic-pages-51811968009-1",
-      "run": 51811968009,
-      "created": "2026-12-25T16:07:53Z"
-    },
-    {
-      "repo": "music-app-azeem",
       "name": "AzMusic-unsigned-device-IPA",
       "run": 51735109075,
       "created": "2026-12-25T06:01:46Z"
@@ -4660,24 +4654,6 @@
       "name": "azmusic-apk",
       "run": 45884380923,
       "created": "2026-11-26T19:36:56Z"
-    },
-    {
-      "repo": "music-app-azeem",
-      "name": "azmusic-apk",
-      "run": 45845895323,
-      "created": "2026-11-26T15:13:20Z"
-    },
-    {
-      "repo": "music-app-azeem",
-      "name": "azmusic-apk",
-      "run": 45839550683,
-      "created": "2026-11-26T14:35:08Z"
-    },
-    {
-      "repo": "music-app-azeem",
-      "name": "azmusic-apk",
-      "run": 45830726060,
-      "created": "2026-11-26T13:41:59Z"
     },
     {
       "repo": "School-Attendance",
@@ -5118,82 +5094,10 @@
       "created": "2026-09-27T16:33:18Z"
     },
     {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36332504063,
-      "created": "2026-09-27T16:14:56Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36331713524,
-      "created": "2026-09-27T16:02:18Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36331496767,
-      "created": "2026-09-27T15:58:57Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36331508208,
-      "created": "2026-09-27T15:59:10Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36329847256,
-      "created": "2026-09-27T15:31:29Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36329787186,
-      "created": "2026-09-27T15:30:38Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36331450877,
-      "created": "2026-09-27T15:57:59Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36329714575,
-      "created": "2026-09-27T15:29:26Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36329678025,
-      "created": "2026-09-27T15:28:46Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36325931679,
-      "created": "2026-09-27T14:26:56Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36325920712,
-      "created": "2026-09-27T14:26:52Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36313107907,
-      "created": "2026-09-27T10:37:25Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36313120905,
-      "created": "2026-09-27T10:37:43Z"
+      "repo": "WebsiteOfAll",
+      "name": "github-pages",
+      "run": 51930973653,
+      "created": "2026-12-26T09:54:20Z"
     },
     {
       "repo": "WebsiteOfAll",
@@ -5212,12 +5116,6 @@
       "name": "github-pages",
       "run": 51823779407,
       "created": "2026-12-25T17:43:49Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 51770409326,
-      "created": "2026-12-25T10:27:37Z"
     },
     {
       "repo": "WebsiteOfAll",
