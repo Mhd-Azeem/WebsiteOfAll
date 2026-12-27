@@ -3553,6 +3553,30 @@
     },
     {
       "repo": "AzCloak",
+      "name": "windows-exe",
+      "run": 52068493103,
+      "created": "2026-12-27T06:25:05Z"
+    },
+    {
+      "repo": "AzCloak",
+      "name": "windows-exe",
+      "run": 52068680336,
+      "created": "2026-12-27T06:26:44Z"
+    },
+    {
+      "repo": "AzCloak",
+      "name": "AZ-Browser-Windows-x64",
+      "run": 52067335390,
+      "created": "2026-12-27T06:13:50Z"
+    },
+    {
+      "repo": "AzCloak",
+      "name": "AZ-Browser-Windows-x64",
+      "run": 52067832923,
+      "created": "2026-12-27T06:18:38Z"
+    },
+    {
+      "repo": "AzCloak",
       "name": "azcloak-android-0.8.0",
       "run": 46589494107,
       "created": "2026-12-01T06:21:32Z"
@@ -4632,18 +4656,6 @@
       "created": "2026-11-27T14:28:27Z"
     },
     {
-      "repo": "music-app-azeem",
-      "name": "azmusic-apk",
-      "run": 45941419093,
-      "created": "2026-11-27T04:46:54Z"
-    },
-    {
-      "repo": "music-app-azeem",
-      "name": "azmusic-apk",
-      "run": 45924394265,
-      "created": "2026-11-27T01:49:05Z"
-    },
-    {
       "repo": "School-Attendance",
       "name": "school-attendance-pwa",
       "run": 50583728225,
@@ -5034,40 +5046,10 @@
       "created": "2026-09-28T08:12:32Z"
     },
     {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36386787641,
-      "created": "2026-09-28T06:30:32Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36386778492,
-      "created": "2026-09-28T06:30:31Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36386791799,
-      "created": "2026-09-28T06:30:40Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36386783952,
-      "created": "2026-09-28T06:31:03Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36384724309,
-      "created": "2026-09-28T06:05:27Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36384719748,
-      "created": "2026-09-28T06:05:21Z"
+      "repo": "WebsiteOfAll",
+      "name": "github-pages",
+      "run": 52033294040,
+      "created": "2026-12-27T00:44:39Z"
     },
     {
       "repo": "WebsiteOfAll",
@@ -5086,12 +5068,6 @@
       "name": "github-pages",
       "run": 51930973653,
       "created": "2026-12-26T09:54:20Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 51887256632,
-      "created": "2026-12-26T02:59:24Z"
     },
     {
       "repo": "WebsiteOfAll",
