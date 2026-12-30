@@ -20,14 +20,21 @@
       "release": {
         "assets": [
           {
-            "name": "SchoolAttendance-v1.0.10-build50.apk",
-            "url": "https://github.com/Mhd-Azeem/iOS-team-maestro/releases/download/v1.0.10-build50/SchoolAttendance-v1.0.10-build50.apk",
-            "size": 5447537,
-            "date": "2026-10-11T21:19:47Z",
-            "tag": "v1.0.10-build50"
+            "name": "SchoolAttendance-v1.1.0-build55.apk",
+            "url": "https://github.com/Mhd-Azeem/iOS-team-maestro/releases/download/v1.1.0-build55/SchoolAttendance-v1.1.0-build55.apk",
+            "size": 2144768,
+            "date": "2026-12-30T02:37:50Z",
+            "tag": "v1.1.0-build55"
           }
         ],
         "history": [
+          {
+            "name": "SchoolAttendance-v1.1.0-build55.apk",
+            "url": "https://github.com/Mhd-Azeem/iOS-team-maestro/releases/download/v1.1.0-build55/SchoolAttendance-v1.1.0-build55.apk",
+            "size": 2144768,
+            "date": "2026-12-30T02:37:50Z",
+            "tag": "v1.1.0-build55"
+          },
           {
             "name": "SchoolAttendance-v1.0.10-build50.apk",
             "url": "https://github.com/Mhd-Azeem/iOS-team-maestro/releases/download/v1.0.10-build50/SchoolAttendance-v1.0.10-build50.apk",
@@ -239,8 +246,8 @@
             "tag": "v1.0.0"
           }
         ],
-        "date": "2026-10-11T21:19:47Z",
-        "tag": "v1.0.10-build50",
+        "date": "2026-12-30T02:37:50Z",
+        "tag": "v1.1.0-build55",
         "prerelease": false
       }
     },
@@ -5010,94 +5017,10 @@
       "created": "2026-10-07T06:33:18Z"
     },
     {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36820807294,
-      "created": "2026-10-01T05:39:31Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36817969483,
-      "created": "2026-10-01T05:03:42Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36817287014,
-      "created": "2026-10-01T04:54:55Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36817297141,
-      "created": "2026-10-01T04:54:58Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36816781351,
-      "created": "2026-10-01T04:48:22Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36818247323,
-      "created": "2026-10-01T05:07:20Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36814008320,
-      "created": "2026-10-01T04:12:34Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36813712138,
-      "created": "2026-10-01T04:08:37Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36813021011,
-      "created": "2026-10-01T03:59:44Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36813690519,
-      "created": "2026-10-01T04:08:27Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36813694472,
-      "created": "2026-10-01T04:08:26Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36813997876,
-      "created": "2026-10-01T04:12:24Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36813081257,
-      "created": "2026-10-01T04:00:35Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36813072969,
-      "created": "2026-10-01T04:00:32Z"
-    },
-    {
-      "repo": "School-Attendance",
-      "name": "school-attendance-pwa",
-      "run": 36813123723,
-      "created": "2026-10-01T04:00:57Z"
+      "repo": "WebsiteOfAll",
+      "name": "github-pages",
+      "run": 52637945401,
+      "created": "2026-12-29T23:35:18Z"
     },
     {
       "repo": "WebsiteOfAll",
@@ -5110,12 +5033,6 @@
       "name": "github-pages",
       "run": 52491782059,
       "created": "2026-12-29T09:32:04Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 52428547303,
-      "created": "2026-12-29T01:52:43Z"
     },
     {
       "repo": "WebsiteOfAll",
