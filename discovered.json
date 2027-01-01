@@ -485,7 +485,7 @@
           {
             "name": "AzMusic.apk",
             "url": "https://github.com/Mhd-Azeem/music-app-azeem/releases/download/latest/AzMusic.apk",
-            "size": 4084408,
+            "size": 4085108,
             "date": "2026-07-05T19:53:17Z",
             "tag": "latest"
           }
@@ -494,7 +494,7 @@
           {
             "name": "AzMusic.apk",
             "url": "https://github.com/Mhd-Azeem/music-app-azeem/releases/download/latest/AzMusic.apk",
-            "size": 4084408,
+            "size": 4085108,
             "date": "2026-07-05T19:53:17Z",
             "tag": "latest"
           }
@@ -3560,6 +3560,30 @@
     },
     {
       "repo": "AzCloak",
+      "name": "android-ci-only-install-apks",
+      "run": 53021742913,
+      "created": "2026-12-31T19:06:08Z"
+    },
+    {
+      "repo": "AzCloak",
+      "name": "windows-exe",
+      "run": 53021742913,
+      "created": "2026-12-31T19:02:37Z"
+    },
+    {
+      "repo": "AzCloak",
+      "name": "windows-exe",
+      "run": 53021602255,
+      "created": "2026-12-31T19:01:41Z"
+    },
+    {
+      "repo": "AzCloak",
+      "name": "android-ci-only-install-apks",
+      "run": 53021602255,
+      "created": "2026-12-31T19:04:52Z"
+    },
+    {
+      "repo": "AzCloak",
       "name": "android-apks",
       "run": 52233002112,
       "created": "2026-12-28T05:40:15Z"
@@ -4533,6 +4557,12 @@
     {
       "repo": "music-app-azeem",
       "name": "AzMusic-Studio",
+      "run": 53045078544,
+      "created": "2026-12-31T22:10:37Z"
+    },
+    {
+      "repo": "music-app-azeem",
+      "name": "AzMusic-Studio",
       "run": 52741783604,
       "created": "2026-12-30T11:42:56Z"
     },
@@ -5001,6 +5031,12 @@
     {
       "repo": "WebsiteOfAll",
       "name": "github-pages",
+      "run": 53019153347,
+      "created": "2026-12-31T18:43:47Z"
+    },
+    {
+      "repo": "WebsiteOfAll",
+      "name": "github-pages",
       "run": 52950997391,
       "created": "2026-12-31T10:49:35Z"
     },
@@ -5009,12 +5045,6 @@
       "name": "github-pages",
       "run": 52888058057,
       "created": "2026-12-31T02:40:56Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 52842331851,
-      "created": "2026-12-30T21:21:05Z"
     },
     {
       "repo": "WebsiteOfAll",
