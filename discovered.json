@@ -485,7 +485,7 @@
           {
             "name": "AzMusic.apk",
             "url": "https://github.com/Mhd-Azeem/music-app-azeem/releases/download/latest/AzMusic.apk",
-            "size": 4084912,
+            "size": 4085092,
             "date": "2026-07-05T19:53:17Z",
             "tag": "latest"
           }
@@ -494,7 +494,7 @@
           {
             "name": "AzMusic.apk",
             "url": "https://github.com/Mhd-Azeem/music-app-azeem/releases/download/latest/AzMusic.apk",
-            "size": 4084912,
+            "size": 4085092,
             "date": "2026-07-05T19:53:17Z",
             "tag": "latest"
           }
@@ -4557,6 +4557,24 @@
     {
       "repo": "music-app-azeem",
       "name": "AzMusic-Studio",
+      "run": 53145799664,
+      "created": "2027-01-01T13:41:38Z"
+    },
+    {
+      "repo": "music-app-azeem",
+      "name": "AzMusic-Studio",
+      "run": 53139906623,
+      "created": "2027-01-01T12:48:04Z"
+    },
+    {
+      "repo": "music-app-azeem",
+      "name": "AzMusic-Studio",
+      "run": 53123882063,
+      "created": "2027-01-01T10:21:15Z"
+    },
+    {
+      "repo": "music-app-azeem",
+      "name": "AzMusic-Studio",
       "run": 53099821134,
       "created": "2027-01-01T06:30:13Z"
     },
@@ -5037,6 +5055,12 @@
     {
       "repo": "WebsiteOfAll",
       "name": "github-pages",
+      "run": 53111769080,
+      "created": "2027-01-01T08:15:33Z"
+    },
+    {
+      "repo": "WebsiteOfAll",
+      "name": "github-pages",
       "run": 53062625398,
       "created": "2027-01-01T00:31:38Z"
     },
@@ -5045,12 +5069,6 @@
       "name": "github-pages",
       "run": 53019153347,
       "created": "2026-12-31T18:43:47Z"
-    },
-    {
-      "repo": "WebsiteOfAll",
-      "name": "github-pages",
-      "run": 52950997391,
-      "created": "2026-12-31T10:49:35Z"
     },
     {
       "repo": "WebsiteOfAll",
